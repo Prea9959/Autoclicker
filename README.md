@@ -4,7 +4,7 @@ A lightweight, Python-based autoclicker designed to prevent AFK kicks in games. 
 
 ## Features
 * **Dual Action:** Clicks the left mouse button and taps a keyboard key simultaneously.
-* **Customizable:** Set your own delays, keys, and randomization variance directly on startup—no configuration files needed.
+* **Customizable:** Set your own delays, keys, and randomization variance directly on startup, no configuration files needed.
 * **Humanization:** Automatically adds random micro-delays (jitter) to your clicks so you don't look like a bot.
 * **Convenient Hotkeys:** Start/pause `[` and exit `]` without having to Alt-Tab out of your game.
 
