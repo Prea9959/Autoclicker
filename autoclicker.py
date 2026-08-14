@@ -2,10 +2,10 @@ import time
 import threading
 import random
 from pynput.mouse import Controller as MouseController, Button
-from pynput.keyboard import Controller as KeyboardController, Listener, Key, KeyCode
+from pynput.keyboard import Controller as KeyboardController, Listener, KeyCode
 
 print("=========================================")
-print("          General Autoclicker            ")
+print("          GENERAL AUTOCLICKER            ")
 print("=========================================")
 print("Press ENTER to use the default settings, ")
 print("or type your own and press ENTER.\n")
@@ -34,9 +34,8 @@ if jitter_input.strip() != "":
     except ValueError:
         print(f"   [!] Invalid number. Using default {JITTER_AMOUNT}")
 
-# --- Hardcoded Hotkeys ---
+# --- Hardcoded Hotkey ---
 START_STOP_KEY = KeyCode(char='[')
-EXIT_KEY = KeyCode(char=']')
 MOUSE_BUTTON = Button.left
 
 print("\n[+] Setup Complete!\n")
@@ -54,7 +53,7 @@ class AutoClicker(threading.Thread):
         self.delay = CLICK_DELAY
         self.jitter = JITTER_AMOUNT
         self.running = False
-        self.program_running = True
+        self.daemon = True
 
     def start_clicking(self):
         self.running = True
@@ -64,13 +63,8 @@ class AutoClicker(threading.Thread):
         self.running = False
         print("[-] Autoclicker PAUSED.")
 
-    def exit(self):
-        self.stop_clicking()
-        self.program_running = False
-        print("[!] Exiting program...")
-
     def run(self):
-        while self.program_running:
+        while True:
             while self.running:
                 # 1. Perform the mouse click
                 mouse.click(MOUSE_BUTTON)
@@ -104,15 +98,10 @@ def on_press(key):
             click_thread.stop_clicking()
         else:
             click_thread.start_clicking()
-            
-    # Exit the program entirely
-    elif key == EXIT_KEY:
-        click_thread.exit()
-        listener.stop()
 
 print("--- Autoclicker Ready ---")
 print(f"Start/Pause: Press '{START_STOP_KEY.char}'")
-print(f"Exit: Press '{EXIT_KEY.char}'")
+print("Exit: Close this app/window to completely close the autoclicker.")
 print(f"Current Action: Left Click + Press '{KEY_TO_PRESS}' every {CLICK_DELAY}s (± {JITTER_AMOUNT}s).")
 
 # Start listening for the hotkeys
